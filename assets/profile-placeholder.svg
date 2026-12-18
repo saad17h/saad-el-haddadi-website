@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 920" role="img" aria-label="Portrait placeholder">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d3a55"/>
+      <stop offset="1" stop-color="#0d1b2a"/>
+    </linearGradient>
+    <linearGradient id="figure" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c8a45c" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#c8a45c" stop-opacity=".22"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="920" fill="url(#bg)"/>
+  <circle cx="400" cy="370" r="290" fill="none" stroke="#c8a45c" stroke-opacity=".18" stroke-width="2"/>
+  <circle cx="400" cy="370" r="230" fill="none" stroke="#c8a45c" stroke-opacity=".12" stroke-width="2"/>
+  <circle cx="400" cy="355" r="125" fill="url(#figure)"/>
+  <path d="M120 920c0-212 125-330 280-330s280 118 280 330Z" fill="url(#figure)"/>
+  <path d="M60 60h680v800H60z" fill="none" stroke="#c8a45c" stroke-opacity=".35" stroke-width="2"/>
+  <text x="400" y="810" text-anchor="middle" font-family="Georgia, serif" font-size="34" letter-spacing="8" fill="#c8a45c" opacity=".75">SAAD EL HADDADI</text>
+</svg>
