@@ -199,6 +199,23 @@
     goTo(0);
   });
 
+ /* ---------- Property description: More / Less ---------- */
+  document.querySelectorAll('.property-desc').forEach((desc) => {
+    if (desc.textContent.trim().length < 180) return;
+    desc.classList.add('is-clamped');
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'desc-toggle';
+    toggle.textContent = 'More';
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.addEventListener('click', () => {
+      const expanded = desc.classList.toggle('is-clamped') === false;
+      toggle.textContent = expanded ? 'Less' : 'More';
+      toggle.setAttribute('aria-expanded', String(expanded));
+    });
+    desc.after(toggle);
+  });
+
   /* ---------- Footer year ---------- */
   const year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
