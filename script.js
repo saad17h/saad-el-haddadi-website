@@ -140,6 +140,65 @@
     status.textContent = 'Your email app should open now. If it did not, email saadelhaddadi@outlook.com directly.';
   });
 
+   /* ---------- Property photo sliders ---------- */
+  document.querySelectorAll('.property-image').forEach((box) => {
+    const photos = Array.from(box.querySelectorAll('img'));
+    if (photos.length < 2) return;
+
+    const track = document.createElement('div');
+    track.className = 'slider-track';
+    photos.forEach((img) => track.appendChild(img));
+    box.insertBefore(track, box.firstChild);
+
+    const prev = document.createElement('button');
+    prev.className = 'slider-btn prev';
+    prev.type = 'button';
+    prev.setAttribute('aria-label', 'Previous photo');
+    prev.innerHTML = '&#8249;';
+
+    const next = document.createElement('button');
+    next.className = 'slider-btn next';
+    next.type = 'button';
+    next.setAttribute('aria-label', 'Next photo');
+    next.innerHTML = '&#8250;';
+
+    const dots = document.createElement('div');
+    dots.className = 'slider-dots';
+    photos.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.setAttribute('aria-label', 'Go to photo ' + (i + 1));
+      dot.addEventListener('click', () => goTo(i));
+      dots.appendChild(dot);
+    });
+
+    const count = document.createElement('span');
+    count.className = 'slider-count';
+
+    box.append(prev, next, dots, count);
+
+    let index = 0;
+    function goTo(i) {
+      index = (i + photos.length) % photos.length;
+      track.style.transform = 'translateX(-' + index * 100 + '%)';
+      Array.from(dots.children).forEach((dot, d) => dot.classList.toggle('active', d === index));
+      count.textContent = (index + 1) + ' / ' + photos.length;
+    }
+    prev.addEventListener('click', () => goTo(index - 1));
+    next.addEventListener('click', () => goTo(index + 1));
+
+    let startX = null;
+    box.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener('touchend', (e) => {
+      if (startX === null) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) goTo(index + (dx < 0 ? 1 : -1));
+      startX = null;
+    }, { passive: true });
+
+    goTo(0);
+  });
+
   /* ---------- Footer year ---------- */
   const year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
