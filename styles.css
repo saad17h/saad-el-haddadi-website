@@ -560,7 +560,7 @@ em { font-style: italic; color: var(--gold-dark); }
 /* Property description: More / Less expand */
 .property-desc.is-clamped {
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
