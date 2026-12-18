@@ -556,6 +556,19 @@ em { font-style: italic; color: var(--gold-dark); }
 .property-location .icon { width: 15px; height: 15px; }
 .property-body h3 { font-size: 1.25rem; }
 .property-desc { font-size: .86rem; color: var(--muted); }
+
+/* Property description: More / Less expand */
+.property-desc.is-clamped {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.desc-toggle {
+  margin-top: 8px; padding: 0; border: none; background: none; cursor: pointer;
+  font: inherit; font-size: .82rem; font-weight: 600; color: var(--gold-dark);
+}
+.desc-toggle:hover { text-decoration: underline; }
 .property-footer {
   display: flex;
   align-items: center;
