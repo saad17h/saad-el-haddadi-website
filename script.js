@@ -102,11 +102,11 @@
     });
   });
 
-/* ---------- Contact form: send enquiry via Formspree ---------- */
+/* ---------- Contact form: compose an email in the visitor's mail app ---------- */
   const form = document.getElementById('contact-form');
   const status = document.getElementById('form-status');
 
-  form.addEventListener('submit', async (event) => {
+  form.addEventListener('submit', (event) => {
     event.preventDefault();
 
     if (!form.checkValidity()) {
@@ -114,24 +114,30 @@
       return;
     }
 
-    status.textContent = 'Sending your enquiry...';
+    const data = new FormData(form);
+    const name = String(data.get('name') || '').trim();
+    const email = String(data.get('email') || '').trim();
+    const phone = String(data.get('phone') || '').trim();
+    const interest = String(data.get('interest') || '').trim();
+    const message = String(data.get('message') || '').trim();
 
-    try {
-      const response = await fetch(form.action, {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { 'Accept': 'application/json' }
-      });
+    const subject = 'Website enquiry — ' + interest + ' — ' + name;
+    const body = [
+      'Hi Saad,',
+      '',
+      message,
+      '',
+      '---',
+      'Name: ' + name,
+      'Email: ' + email,
+      phone ? 'Phone / WhatsApp: ' + phone : '',
+      'Interested in: ' + interest
+    ].filter((line) => line !== '').join('\n');
 
-      if (response.ok) {
-        form.reset();
-        status.textContent = 'Thank you \u2014 your enquiry was sent. I will reply soon.';
-      } else {
-        status.textContent = 'Sorry, sending failed. Please try WhatsApp or email saadelhaddadi@outlook.com directly.';
-      }
-    } catch (error) {
-      status.textContent = 'Sorry, sending failed. Please try WhatsApp or email saadelhaddadi@outlook.com directly.';
-    }
+    window.location.href = 'mailto:saadelhaddadi@outlook.com?subject=' +
+      encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+
+    status.textContent = 'Your email app should open now. If it did not, email saadelhaddadi@outlook.com directly.';
   });
 
    /* ---------- Property photo sliders ---------- */
