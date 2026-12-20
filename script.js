@@ -102,6 +102,38 @@
     });
   });
 
+/* ---------- Contact form: send enquiry via Formspree ---------- */
+  const form = document.getElementById('contact-form');
+  const status = document.getElementById('form-status');
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    status.textContent = 'Sending your enquiry...';
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (response.ok) {
+        form.reset();
+        status.textContent = 'Thank you \u2014 your enquiry was sent. I will reply soon.';
+      } else {
+        status.textContent = 'Sorry, sending failed. Please try WhatsApp or email saadelhaddadi@outlook.com directly.';
+      }
+    } catch (error) {
+      status.textContent = 'Sorry, sending failed. Please try WhatsApp or email saadelhaddadi@outlook.com directly.';
+    }
+  });
+
   /* ---------- Contact form: compose an email in the visitor's mail app ---------- */
   const form = document.getElementById('contact-form');
   const status = document.getElementById('form-status');
