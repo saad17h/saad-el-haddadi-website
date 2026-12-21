@@ -870,3 +870,11 @@ em { font-style: italic; color: var(--gold-dark); }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+/* Guides buttons + mobile (added 2026-12-21) */
+.guide-buttons { display: flex; flex-wrap: wrap; gap: 14px; }
+@media (max-width: 640px) {
+  .guides h2 { font-size: 2rem; line-height: 1.2; }
+  .guides .section-lead { font-size: 1rem; }
+  .guide-buttons { flex-direction: column; }
+  .guide-buttons .btn { width: 100%; text-align: center; white-space: normal; }
+}
