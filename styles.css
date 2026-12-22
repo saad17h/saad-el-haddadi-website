@@ -878,3 +878,14 @@ em { font-style: italic; color: var(--gold-dark); }
   .guide-buttons { flex-direction: column; }
   .guide-buttons .btn { width: 100%; text-align: center; white-space: normal; }
 }
+
+/* Property row slider: show 3, slide to the 4th (added 2026-12-22) */
+.property-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 6px; }
+.property-grid::-webkit-scrollbar { display: none; }
+.property-grid .property-card { flex: 0 0 calc((100% - 52px) / 3); scroll-snap-align: start; }
+.property-nav { display: flex; gap: 12px; justify-content: flex-end; margin-top: 18px; }
+.property-arrow { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--border); background: transparent; color: inherit; font-size: 28px; line-height: 1; cursor: pointer; }
+.property-arrow:hover { border-color: var(--gold); color: var(--gold); }
+@media (max-width: 640px) {
+  .property-grid .property-card { flex-basis: 86%; }
+}
