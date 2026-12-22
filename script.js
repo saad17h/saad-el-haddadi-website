@@ -219,4 +219,16 @@
   /* ---------- Footer year ---------- */
   const year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
+ /* Property row side buttons */
+  const propertyGrid = document.querySelector('.property-grid');
+  const propertyPrev = document.getElementById('propertyPrev');
+  const propertyNext = document.getElementById('propertyNext');
+  if (propertyGrid && propertyPrev && propertyNext) {
+    const step = () => {
+      const card = propertyGrid.querySelector('.property-card');
+      return card ? card.offsetWidth + 26 : 320;
+    };
+    propertyPrev.addEventListener('click', () => propertyGrid.scrollBy({ left: -step(), behavior: 'smooth' }));
+    propertyNext.addEventListener('click', () => propertyGrid.scrollBy({ left: step(), behavior: 'smooth' }));
+  }
 })();
