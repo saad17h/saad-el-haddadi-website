@@ -889,3 +889,5 @@ em { font-style: italic; color: var(--gold-dark); }
 @media (max-width: 640px) {
   .property-grid .property-card { flex-basis: 86%; }
 }
+.brand-photo { width: 44px; height: 44px; object-fit: contain; }
+}
